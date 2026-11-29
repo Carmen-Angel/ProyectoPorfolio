@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto</title>
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <header>
+        <nav class="contenedor barra">
+            <div class="logo">
+                <a href="index.html">CAG</a>
+            </div>
+            <ul class="menu">
+                <li><a href="./index.html#sobreMi">Sobre mí</a></li>
+                <li><a href="./index.html#skill">Skills</a></li>
+                <li><a href="./index.html#cheatsheet">Cheatsheets</a></li>
+                <li><a href="./index.html#proyectos">Proyectos</a></li>
+                <li><a href="./contacto.html">Contacto</a></li>
+            </ul>
+            <button class="hamburguesa" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+    <main class="contenedor">
+        <section class="seccion-contacto">
+            <h1>Formulario de contacto</h1>
+            <p>Rellena el formulario para contactar conmigo, te responderé lo antes posible</p>
+            <form action="#" method="post">
+                <fieldset>
+                    <legend>Datos personales</legend>
+                    <div>
+                        <label for="nombre">Nombre</label>
+                        <input id="nombre" type="text" name="nombre" required placeholder="Ej. Carmen Ángel">
+                    </div>
+                    <div>
+                        <label for="email">Correo electrónico</label>
+                        <input id="email" type="email" name="email" required placeholder="carmen@gmail.com">
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Detalle del mensaje</legend>
+                    <div>
+                        <label for="asunto">Asunto</label>
+                        <input id="asunto" type="text" name="asunto" required placeholder="asunto del mensaje">
+                    </div>
+                    <div>
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" required placeholder="Escribe tu mensaje" rows="5" cols="40"></textarea>
+                    </div>
+                    <div class="acciones-formulario">
+                        <button class="boton" type="submit"> Enviar mensaje</button>  
+                    </div>
+                </fieldset>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        &copy; Carmen Ángel Gómez <span class="corazon" aria-hidden="true">&hearts;</span> Aprendiz de Fullstack Developer
+    </footer>
+</body>
+</html>
