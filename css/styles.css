@@ -270,6 +270,150 @@ legend {
 }
 
 /*============================
+SECCIÓN SOBRE MI
+==============================*/
+
+.seccion-biografia {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: center;
+}
+
+.foto-biografia{
+    flex-shrink: 0;
+    background-color: var(--color-blanco);
+    width: 100%;
+    max-width: 350px;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+    transform: rotate(-5deg);
+}
+
+.foto-biografia > img{
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}
+
+.foto-biografia > figcaption{
+    text-align: center;
+    padding: 20px;
+    font-family: "Edu TAS Beginner", sans-serif;
+    font-size: 2rem;
+}
+
+.linea-temporal{
+    border-left: 5px solid var(--color-primario);
+}
+
+.experiencia-profesional{
+    margin: 30px;
+    position: relative;
+}
+
+.experiencia-profesional::before{
+    content: "";
+    width: 18px;
+    height: 18px;
+    background-color: var(--color-primario);
+    border-radius: 50%;
+    position: absolute;
+    left: -41.5px;
+    top: 5px;
+}
+
+.periodo{
+    color: var(--color-primario);
+    font-weight: var(--peso-bold);
+    font-size: 1.2rem;
+}
+
+.puesto{
+    font-size: 1.3rem;
+    font-weight: var(--peso-bold);
+    color: var(--color-texto);
+}
+
+.institucion{
+    font-style: italic;
+}
+
+.lista-proyectos{
+    list-style: square outside;
+    padding-left: 1.2rem;
+    column-count: 2;
+    column-gap: 40px;
+}
+
+.lista-proyectos > li::marker{
+    color: var(--color-primario);
+}
+
+.lista-proyectos > li{
+    break-inside: avoid;
+}
+
+.contenedor-formacion{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.tarjeta-formacion{
+    background-color: var(--color-blanco);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+    border-left: 5px solid var(--color-acento);
+}
+
+.tarjeta-formacion > h3{
+    font-size: 1.2rem;
+    font-weight: var(--peso-bold);
+    color: var(--color-secundario);
+}
+
+.tarjeta-formacion > h3 + p{
+    font-size: 1rem;
+    font-weight: var(--peso-semibold);
+}
+
+.tarjeta-formacion > p ~ p {
+    font-size: 0.95rem;
+    margin-block: 5px;
+}
+
+.contenedor-valores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+.tarjeta-valor {
+    background-color: var(--color-blanco);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+    text-align: center;
+    border-bottom: 4px solid var(--color-acento);
+}
+
+.tarjeta-valor > h3{
+    font-size: 1.5rem;
+    font-weight: var(--peso-semibold);
+}
+
+.tarjeta-valor > svg {
+    width: 40px;
+    height: 40px;
+    color: var(--color-acento);
+    margin-inline: auto;
+    margin-block: 0 15px;
+}
+
+/*============================
 FOOTER
 ==============================*/
 footer{
@@ -330,5 +474,13 @@ MEDIA QUERIES
 
     .hamburguesa{
         display: flex;
+    }
+
+    .lista-proyectos{
+    column-count: 1;
+    }
+
+    .contenedor-formacion{
+        grid-template-columns: 1fr;
     }
 }
