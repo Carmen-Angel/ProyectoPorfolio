@@ -16,7 +16,10 @@ VARIABLES CSS
     --color-texto: #18212f;
     --color-exito: #0aa342;
     --color-error: #ef4444;
-    --color-blanco: white;
+    --color-superficie: white;
+    --color-fondo-footer: #18212f;
+    --color-texto-footer: #f7fbfd;
+    --color-fondo-tag: #e0e7ff;
 
     /* Tipografía: pesos de fuente */
     --peso-light: 300;
@@ -40,6 +43,10 @@ VARIABLES CSS
 /*============================
 ESTILOS GENERALES
 ==============================*/
+
+html {
+    overflow-x: clip;
+}
 
 body {
     display: flex;
@@ -71,7 +78,7 @@ header{
     position: sticky;
     top: 0;
     z-index: 100;
-    background-color: var(--color-blanco);
+    background-color: var(--color-superficie);
     padding-block: 20px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
 }
@@ -123,6 +130,29 @@ header{
 }
 
 /*============================
+MODO OSCURO
+==============================*/
+.btn-ClaroOscuro {
+    border: none;
+    border-radius: 5px;
+    background-color: transparent;
+    color: var(--color-texto);
+    padding: 3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+body.dark-mode {
+    --color-fondo: #111827;
+    --color-texto: #f1f5f9;
+    --color-primario: #a9a9a9;
+    --color-superficie: #1f2937;
+    --color-fondo-tag: #374151;
+}
+
+
+/*============================
 HAMBURGUESA
 ==============================*/
 
@@ -133,12 +163,12 @@ HAMBURGUESA
     padding: 10px;
 }
 
-
 .hamburguesa span{
     width: 25px;
     height: 3px;
     background-color: var(--color-texto);
     border-radius: 2px;
+    transition: transform 0.3s ease, opacity 0.1s ease;
 }
 
 /*============================
@@ -227,10 +257,71 @@ section[id]{
     font-weight: var(--peso-bold);
 }
 
+/*============================
+SECCIÓN SKILL
+==============================*/
+
+#contenedor-skill {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.tarjetaSkill {
+    background-color: var(--color-superficie);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjetaSkill:hover {
+    transform:translateY(-5px);
+    box-shadow: 4px 4px 10px rgba(0,0,0,0.3);
+}
+
+.iconoSkill {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.nivelSkill {
+    align-self: flex-start;
+    background-color: var(--color-fondo-tag);
+    padding: 4px 10px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tags span {
+    background-color: var(--color-fondo);
+    border: 2px solid var(--color-fondo-tag);
+    color: var(--color-primario);
+    font-size: 0.8rem;
+    border-radius: 10px;
+    padding: 4px 10px;
+}
+
+
+/*============================
+PÁGINA CONTACTO
+==============================*/
+
 .seccion-contacto {
     max-width: 700px;
     margin-inline: auto;
-    background-color: var(--color-blanco);
+    background-color: var(--color-superficie);
     padding: 40px;
     border-radius: var(--borde-radio-medio);
     box-shadow: var(--sombra);
@@ -251,7 +342,7 @@ input, textarea {
     border: 1px solid var(--color-secundario);
     border-radius: var(--borde-radio-diminuto);
     padding: 10px 12px;
-    background-color: var(--color-blanco);
+    background-color: var(--color-superficie);
     width: 100%;
 }
 
@@ -270,7 +361,7 @@ legend {
 }
 
 /*============================
-SECCIÓN SOBRE MI
+PÁGINA SOBRE MI
 ==============================*/
 
 .seccion-biografia {
@@ -282,7 +373,7 @@ SECCIÓN SOBRE MI
 
 .foto-biografia{
     flex-shrink: 0;
-    background-color: var(--color-blanco);
+    background-color: var(--color-superficie);
     width: 100%;
     max-width: 350px;
     padding: 20px;
@@ -362,7 +453,7 @@ SECCIÓN SOBRE MI
 }
 
 .tarjeta-formacion{
-    background-color: var(--color-blanco);
+    background-color: var(--color-superficie);
     padding: 20px;
     border-radius: 10px;
     box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
@@ -392,7 +483,7 @@ SECCIÓN SOBRE MI
 }
 
 .tarjeta-valor {
-    background-color: var(--color-blanco);
+    background-color: var(--color-superficie);
     padding: 25px;
     border-radius: 10px;
     box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
@@ -417,8 +508,8 @@ SECCIÓN SOBRE MI
 FOOTER
 ==============================*/
 footer{
-    background-color: var(--color-texto);
-    color: var(--color-fondo);
+    background-color: var(--color-fondo-footer);
+    color: var(--color-texto-footer);
     text-align: center;
     padding: 25px 20px;
     font-size: 0.875rem;
@@ -449,6 +540,12 @@ ANIMACIONES
 MEDIA QUERIES
 ==============================*/
 
+@media (max-width: 900px) {
+    #contenedor-skill{
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 @media (max-width: 600px){
     .botones-hero{
         flex-direction: column; /*uno debajo del otro*/
@@ -467,20 +564,57 @@ MEDIA QUERIES
     .seccion-contacto{
         padding: 20px;
     }
-    
-    .menu{
-        display: none;
-    }
 
     .hamburguesa{
         display: flex;
+        position: relative;
+        z-index: 2;
+    }
+    
+    .menu{
+        z-index: 1;
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100vh;
+        width: 250px;
+        max-width: 85vw;
+        background-color: var(--color-fondo);
+        flex-direction: column;
+        padding: 5rem 2rem 2rem 2rem;
+        gap:1rem;
+        transform: translateX(100%);
+        visibility: hidden;
+    }
+
+    .menu.animado {
+        transition: transform 1s ease, visibility 0s linear 1s;
+    }
+
+    .menu.active {
+        transform: translateX(0);
+        visibility: visible;
+        transition-delay: 0s;
+    }
+
+    .hamburguesa.active span:nth-child(1){
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .hamburguesa.active span:nth-child(2){
+        opacity: 0;
+    }
+
+    .hamburguesa.active span:nth-child(3){
+        transform: translateY(-8px) rotate(-45deg);
     }
 
     .lista-proyectos{
-    column-count: 1;
+        column-count: 1;
     }
 
-    .contenedor-formacion{
+    .contenedor-formacion, #contenedor-skill{
         grid-template-columns: 1fr;
     }
 }
+
