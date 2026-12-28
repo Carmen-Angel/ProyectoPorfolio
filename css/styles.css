@@ -255,19 +255,20 @@ section[id]{
     text-underline-offset: 20px;
     font-size: 2rem;
     font-weight: var(--peso-bold);
+    margin-bottom: 20px;
 }
 
-/*============================
-SECCIÓN SKILL
-==============================*/
+/*================================
+SECCIONES SKILL Y CHEATSHEETS
+==================================*/
 
-#contenedor-skill {
+#contenedor-skill, #contenedor-cheatsheet {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
 
-.tarjetaSkill {
+.tarjetaSkill, .tarjetaCheatsheet{
     background-color: var(--color-superficie);
     border-radius: 12px;
     padding: 20px;
@@ -278,7 +279,11 @@ SECCIÓN SKILL
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.tarjetaSkill:hover {
+.tarjetaCheatsheet {
+    align-items: center;
+}
+
+.tarjetaSkill:hover, .tarjetaCheatsheet:hover {
     transform:translateY(-5px);
     box-shadow: 4px 4px 10px rgba(0,0,0,0.3);
 }
@@ -286,6 +291,12 @@ SECCIÓN SKILL
 .iconoSkill {
     width: 40px;
     height: 40px;
+    object-fit: contain;
+}
+
+.iconoCheatsheet {
+    width: 60px;
+    height: 60px;
     object-fit: contain;
 }
 
@@ -312,7 +323,6 @@ SECCIÓN SKILL
     border-radius: 10px;
     padding: 4px 10px;
 }
-
 
 /*============================
 PÁGINA CONTACTO
@@ -613,7 +623,7 @@ MEDIA QUERIES
         column-count: 1;
     }
 
-    .contenedor-formacion, #contenedor-skill{
+    .contenedor-formacion, #contenedor-skill, #contenedor-cheatsheet {
         grid-template-columns: 1fr;
     }
 }
