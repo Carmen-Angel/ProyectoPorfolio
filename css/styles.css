@@ -20,6 +20,7 @@ VARIABLES CSS
     --color-fondo-footer: #18212f;
     --color-texto-footer: #f7fbfd;
     --color-fondo-tag: #e0e7ff;
+    --color-fondo-codigo: #e3edf0;
 
     /* Tipografía: pesos de fuente */
     --peso-light: 300;
@@ -149,6 +150,7 @@ body.dark-mode {
     --color-primario: #a9a9a9;
     --color-superficie: #1f2937;
     --color-fondo-tag: #374151;
+    --color-fondo-codigo: #1c273f;
 }
 
 
@@ -244,7 +246,7 @@ TITULOS Y SECCIONES
     padding-block: 30px;
 }
 
-section[id]{
+section[id], article[id]{
     scroll-margin-top: 150px;
 }
 
@@ -515,6 +517,97 @@ PÁGINA SOBRE MI
 }
 
 /*============================
+PÁGINAS CHEATSHEET
+==============================*/
+.layout-cheatsheet {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 20px;
+}
+
+.nav-cheatsheet {
+    position: sticky;
+    top: 100px;
+    align-self: self-start;
+    padding: 20px 0;
+}
+
+.nav-cheatsheet h2, .contenido-cheatsheet h2 {
+    font-size: 1.5rem;
+    font-weight: var(--peso-bold);
+    margin-bottom: 10px;
+}
+
+.indice-cheatsheet {
+    margin-top: 10px;
+    border-top: 1px solid var(--color-fondo-footer);
+}
+
+.indice-cheatsheet li {
+    padding: 5px 0;
+}
+
+.contenido-cheatsheet article {
+    background-color: var(--color-fondo-codigo);
+    padding: 20px 30px;
+    border: 1px solid #d4d4d4;
+    border-radius: var(--borde-radio-grande);
+    margin-bottom: 20px;
+}
+
+.codigo {
+    background-color: var(--color-fondo);
+    font-family: monospace;
+    padding: 10px 20px;
+    border-radius: 10px;
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #adadad;
+    margin-bottom: 20px;
+}
+
+.notas li {
+    list-style-type: square;
+    list-style-position: inside;
+}
+
+.notas li::marker {
+    color: var(--color-secundario);
+}
+
+.notas ul ul {
+    padding-left: 1rem;
+}
+
+.notas ul ul li {
+    list-style-type: disc;
+}
+
+.notasOrden li {
+    list-style-type: decimal;
+    list-style-position: inside;
+}
+
+.notasOrden {
+    margin-bottom: 20px;
+}
+
+.notasTexto {
+    font-size: 1rem;
+}
+
+.notasTextoTitulo {
+    font-size: 1rem;
+    font-weight: var(--peso-medio);
+}
+
+.ejemplo {
+    margin-top: 10px;
+    font-size: 1rem;
+    font-weight: var(--peso-medio);
+}
+
+/*============================
 FOOTER
 ==============================*/
 footer{
@@ -623,8 +716,18 @@ MEDIA QUERIES
         column-count: 1;
     }
 
-    .contenedor-formacion, #contenedor-skill, #contenedor-cheatsheet {
+    .contenedor-formacion, 
+    #contenedor-skill, 
+    #contenedor-cheatsheet {
         grid-template-columns: 1fr;
+    }
+
+    .nav-cheatsheet {
+        display: none;
+    }
+
+    .layout-cheatsheet {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía rápida HTML</title>
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <header id="cabecera"></header>
+    <main class="contenedor">
+        <h1 class="tituloCheatsheet">HTML5</h1>
+        <p>Guía rápida de referencia</p>
+        <div class="layout-cheatsheet">
+            <nav class="nav-cheatsheet" aria-label="Índice de contenidos">
+                <h2>Índice</h2>
+                <ul class="indice-cheatsheet">
+                    <li><a href="#estructura">Estructura básica</a></li>
+                    <li><a href="#htmlSemantico">HTML semántico</a></li>
+                    <li><a href="#textosEnlaces">Textos y enlaces</a></li>
+                    <li><a href="#listas">Listas</a></li>
+                    <li><a href="#formularios">Formularios</a></li>
+                    <li><a href="#inputs">Inputs comunes</a></li>
+                    <li><a href="#multimedia">Multimedia</a></li>
+                    <li><a href="#atributos">Atributos clave</a></li>
+                    <li><a href="#meta-seo">Meta/SEO básico</a></li>
+                </ul>     
+            </nav>
+            <section class="contenido-cheatsheet">
+                <article id="estructura">
+                    <h2>Estructura básica</h2>
+                    <p>Plantilla mínima</p>
+                    <div class="codigo">
+                        <pre><code>
+&lt;!doctype html> &lt;!-- Indica que usamos HTML5  -->
+&lt;html lang="es"> &lt;!-- Idioma del documento  -->
+    &lt;head>
+        &lt;meta charset="utf-8"/> &lt;!-- Codificación -->
+        &lt;meta name="viewport" content="width=device-width, initial-scale=1"/>  &lt;!--Responsive  -->
+        &lt;title>Mi página&lt;/title>
+        &lt;meta name="description" content="Descripción corta para SEO"/>
+        &lt;link rel="icon" href="/favicon.ico"/>
+        &lt;!-- CSS externo -->
+        &lt;!-- &lt;link rel="stylesheet" href="styles.css"/> -->
+    &lt;/head>
+    &lt;body> &lt;!-- Contenido visible -->
+        &lt;h1>Hola HTML&lt;/h1>
+        &lt;!-- JS externo (recomendado al final) -->
+        &lt;!-- &lt;script src="app.js">&lt;/script> -->
+    &lt;/body>
+&lt;/html>
+                        </code></pre>
+                    </div>
+                    <div class="notas">
+                        <p>Reglas rápidas</p>
+                        <ul>
+                            <li>&lt;!doctype html&gt;</li>
+                            <li>lang, meta charset y viewport casi siempre</li>
+                            <li>Titulos: 1 solo h1 principal por página (buena práctica)</li>
+                        </ul>
+                    </div>
+                </article>
+                <article id="htmlSemantico">
+                    <h2>HTML semántico</h2>
+                    <p>Layout típico</p>
+                    <div class="codigo">
+                        <pre><code>
+&lt;header>
+    &lt;nav>
+        &lt;a  href="/">Home&lt;/a>
+        &lt;a  href="/blog">Blog&lt;/a>
+        &lt;a  href="/contacto">Contacto&lt;/a>
+    &lt;/nav> 
+&lt;/header>
+&lt;main>
+    &lt;section> 
+        &lt;h2>Sección&lt;/h2> 
+        &lt;p>Contenido  agrupado  por  tema.&lt;/p> 
+    &lt;/section> 
+    &lt;article> 
+        &lt;h2>Artículo&lt;/h2> 
+        &lt;p>Contenido  independiente  (post/noticia).&lt;/p> 
+    &lt;/article> 
+    &lt;aside> 
+        &lt;h3>Relacionado&lt;/h3> 
+        &lt;p>Info  secundaria.&lt;/p> 
+    &lt;/aside> 
+&lt;/main> 
+&lt;footer> 
+    &lt;small>©  2026&lt;/small> 
+&lt;/footer>                        
+                        </code></pre>
+                    </div>
+                    <div class="notas" >
+                        <p>Cuándo usar</p>
+                        <ul>
+                            <li>header/footer: cabecera/pie de página o de una sección.</li>
+                            <li>nav: bloque de navegación.</li>
+                            <li>main: contenido principal (1 por página)</li>
+                            <li>section: agrupación temática.</li>
+                            <li>article: pieza independiente reutilizable</li>
+                            <li>aside: contenido secundario (relacionado)</li>
+                        </ul>
+                    </div>
+                </article>
+                <article id="textosEnlaces">
+                    <h2>Textos, enlaces y rutas</h2>
+                    <div class="codigo">
+                        <pre><code>
+&lt;h1>Título  principal&lt;/h1>
+&lt;h2>Subtítulo&lt;/h2>
+
+&lt;p>
+    Texto  normal  con &lt;strong>importancia&lt;/strong>  y  &lt;em>énfasis&lt;/em>. 
+&lt;/p>
+
+&lt;a  href="https://ejemplo.com"  target="_blank"  rel="noopener noreferrer"> 
+    Enlace  externo
+&lt;/a>
+
+&lt;a  href="/contacto">Enlace  interno&lt;/a>
+
+&lt;!-- Imagen  con  texto  alternativo -->
+&lt;img  src="img/logo.png"  alt="Logo  de  la  marca" />
+
+&lt;!-- Salto  de  línea  y  separador  (úsalos  con  moderación) -->
+&lt;br/> 
+&lt;hr/>
+                        </code></pre>
+                    </div>
+                    <div class="notas">
+                        <p>Reglas rápidas</p>
+                        <ul>
+                            <li>strong  = importancia,  em  = énfasis (no solo “negrita”  y “cursiva”).</li>
+                            <li>En enlaces con  target="_blank"  usa  rel="noopener noreferrer".</li>
+                            <li>alt  en imágenes: describe el contenido o función.</li>
+                        </ul>
+                    </div>
+                </article>
+                <article id="listas">
+                    <h2>Listas</h2>
+                    <div class="codigo">
+                        <pre><code>
+&lt;ul>
+    &lt;li>Elemento&lt;/li>
+    &lt;li>Elemento&lt;/li>
+&lt;/ul> 
+
+&lt;ol> 
+    &lt;li>Paso  1&lt;/li>
+    &lt;li>Paso  2&lt;/li>
+&lt;/ol>                        
+                        </code></pre>
+                    </div>
+                    <div class="notas">
+                        <p>Cúando usar</p>
+                        <ul>
+                            <li>ul : lista sin orden.</li>
+                            <li>ol : pasos / ranking / orden.</li>
+                        </ul>
+                    </div>
+                </article>
+                <article id="formularios">
+                    <h2>Formularios</h2>
+                    <p>Lo esencial</p>
+                    <div class="codigo">
+                        <pre><code>
+&lt;form action="/enviar" method="post">
+    &lt;label for="name">Nombre&lt;/label> 
+    &lt;input id="name"  name="name" type="text" placeholder="Tu nombre" required/>
+    &lt;label for="email">Email&lt;/label>
+    &lt;input id="email" name="email" type="email" required/>
+    &lt;label for="age">Edad&lt;/label>
+    &lt;input id="age" name="age" type="number" min="0" max="120"/>
+    &lt;label for="msg">Mensaje&lt;/label>
+    &lt;textarea id="msg" name="msg" rows="4">&lt;/textarea>
+    &lt;button type="submit">Enviar&lt;/button>
+    &lt;button type="reset">Limpiar&lt;/button>
+&lt;/form>                      
+                        </code></pre>
+                    </div>
+                    <div class="notas">
+                        <ul>
+                            <li>label  +  for  debe apuntar al  id  del campo.</li>
+                            <li>Atributos útiles:  required ,  min ,  max ,  minlength ,  maxlength ,  pattern.</li>
+                            <li>name  es clave: es lo que “viaja” al backend.</li>
+                        </ul>
+                    </div>
+                </article>
+                <article id="inputs">
+                    <h2>Inputs comunes</h2>
+                    <p>login, selección, ficheros</p>
+                    <div class="codigo">
+                        <pre><code>
+&lt;!--  Password  -->
+&lt;label  for="pass">Contraseña&lt;/label> 
+&lt;input  id="pass"  name="password"  type="password"  required />
+
+&lt;!--  Checkbox  -->
+&lt;label>
+    &lt;input  type="checkbox"  name="terms"  required />
+    Acepto  términos
+&lt;/label>
+
+&lt;!--  Radio  --> 
+&lt;p>Plan:&lt;/p> 
+&lt;label>&lt;input  type="radio"  name="plan"  value="basic"  checked /> 
+Basic&lt;/label> 
+&lt;label>&lt;input  type="radio"  name="plan"  value="pro" />  Pro&lt;/label>
+
+&lt;!--  Select  -->
+&lt;label  for="country">País&lt;/label>
+&lt;select  id="country"  name="country">
+    &lt;option  value="es">España&lt;/option>
+    &lt;option  value="pt">Portugal&lt;/option>
+    &lt;/select>
+
+&lt;!--  File  -->
+&lt;label  for="cv">Sube  tu  CV&lt;/label> 
+&lt;input  id="cv"  name="cv"  type="file" accept=".pdf,.doc,.docx" />                   
+                        </code></pre>
+                    </div>                    
+                </article>
+                <article id="multimedia">
+                    <h2>Multimedia</h2>
+                    <p>Audio, video e iframe</p>
+                    <div class="codigo">
+                        <pre><code>
+&lt;figure> 
+    &lt;img  src="img/foto.jpg"  alt="Paisaje  al  atardecer" />
+    &lt;figcaption>Atardecer  en  la  costa.&lt;/figcaption>
+&lt;/figure>
+
+&lt;audio controls src="audio/pista.mp3">&lt;/audio>
+
+&lt;video controls width="480" src="video/demo.mp4">&lt;/video>
+
+&lt;iframe 
+    width="560" 
+    height="315" 
+    src="https://www.youtube.com/embed/VIDEO_ID" 
+    title="YouTube  video  player" 
+    allowfullscreen 
+>&lt;/iframe>
+                        </code></pre>
+                    </div>
+                    <div class="notas">
+                        <p>Reglas rápidas</p>
+                        <ul>
+                            <li>figure/figcaption  para contenido con pie.</li>
+                            <li>controls para permitir play/pausa.</li>
+                        </ul>
+                    </div>                    
+                </article>
+                <article id="atributos">
+                    <h2>Atributos clave</h2>
+                    <p>id, class, data-*</p>
+                    <div class="codigo">
+                        <pre><code>
+&lt;section  id="pricing" class="section section--pricing">
+    &lt;h2  class="section_title">Precios&lt;/h2>
+
+    &lt;button class="btn" data-plan="pro" aria-label="Elegir plan Pro"> 
+        Elegir 
+    &lt;/button> 
+&lt;/section>                       
+                        </code></pre>
+                    </div>
+                    <div class="notas">
+                        <p>Reglas rápidas</p>
+                        <ul>
+                            <li>id : único en la página (anclas, JS, accesibilidad).</li>
+                            <li>class : reutilizable (CSS/JS).</li>
+                            <li>data-*: datos personalizados para JS.</li>
+                            <li>aria-label: ayuda a lectores de pantalla cuando el texto no es suficiente.</li>
+                        </ul>
+                    </div>
+                </article>
+                <article id="meta-seo">
+                    <h2>Meta/SEO básico</h2>
+                    <p>Head útil</p>
+                    <div class="codigo">
+                        <pre><code>
+&lt;head> 
+    &lt;meta  charset="utf-8"/> 
+    &lt;meta  name="viewport" content="width=device-width, initial-scale=1" /> 
+    &lt;title>Título de la página&lt;/title> 
+    &lt;meta  name="description" content="Resumen de 150-160 caracteres aprox." /> 
+
+    &lt;!-- Open Graph (previsualización en redes) -->
+    &lt;meta property="og:title" content="Título para redes"/>
+    &lt;meta property="og:description" content="Descripción para redes"/>
+    &lt;meta  property="og:image" content="https://site.com/og.png"/>
+&lt;/head>                        
+                        </code></pre>
+                    </div>                    
+                </article>
+            </section>
+        </div>
+    </main>
+    <footer id="pie-pagina"></footer>
+
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>

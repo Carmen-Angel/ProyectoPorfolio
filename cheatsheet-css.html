@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía rápida CSS</title>
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <header id="cabecera"></header>
+    <main class="contenedor">
+        <h1 class="tituloCheatsheet">CSS</h1>
+        <p>Guía rápida de referencia</p>
+        <div class="layout-cheatsheet">
+            <nav class="nav-cheatsheet" aria-label="Índice de contenidos">
+                <h2>Índice</h2>
+                <ul class="indice-cheatsheet">
+                    <li><a href="#estructura">Estructura base y "reset"</a></li>
+                    <li><a href="#selectores">Selectores esenciales</a></li>
+                    <li><a href="#especificidad">Especificidad</a></li>
+                    <li><a href="#colores">Colores y variables</a></li>
+                    <li><a href="#tipografia">Tipografía y texto</a></li>
+                    <li><a href="#boxModel">Box Model</a></li>
+                    <li><a href="#display">Display: block, inline, inline-block</a></li>
+                    <li><a href="#flexbox">Flexbox</a></li>
+                    <li><a href="#transformaciones">Transformaciones</a></li>
+                    <li><a href="#width">Width, max-width y centrado “container”</a></li>
+                    <li><a href="#position">Position</a></li>
+                    <li><a href="#fondoBordes">Backgrounds y bordes</a></li>
+                    <li><a href="#botones">Botones</a></li>
+                    <li><a href="#formularios">Formularios</a></li>
+                    <li><a href="#responsive">Responsive</a></li>
+                </ul>     
+            </nav>
+            <section class="contenido-cheatsheet">
+                <article id="estructura">
+                    <h2>Estructura base y "reset"</h2>
+                    <div class="codigo">
+                        <pre><code>
+/* 1) Reset */ 
+* { 
+    box-sizing: border-box; 
+} 
+
+body { 
+    margin: 0; 
+    font-family: system-ui, -apple-system, Segoe  UI, Roboto, Arial, sans-serif; 
+    line-height: 1.5; 
+}
+
+/* 2) Imágenes responsivas por defecto */ 
+img { 
+    max-width: 100%; 
+    height: auto; 
+    display: block; 
+}
+
+/* 3) Enlaces sin “subrayado” por defecto (opcional) */ 
+a { 
+    color:  inherit; 
+    text-decoration:  none; 
+}
+                        </code></pre>
+                    </div>
+                </article>
+                <article id="selectores">
+                    <h2>Selectores esenciales</h2>
+                    <div class="codigo">
+                        <pre><code>
+/* Por etiqueta */ 
+p {}
+
+/* Por clase (lo más usado) */ 
+.card {}
+
+/* Por id (evitar para estilos, mejor para anclas/JS) */ 
+#header {}
+
+/* Descendiente (cuidado: puede ser demasiado general) */
+.nav a {}
+
+/* Hijo directo */
+.nav > a {}
+
+/* Múltiples */
+h1, h2, h3 {}
+
+/* Estados */
+a:hover {}
+button:disabled {}
+
+/* Atributos */
+input[type= "email"] {}               
+                        </code></pre>
+                    </div>
+                </article>
+                <article id="especificidad">
+                    <h2>Especificidad</h2>
+                    <div class="notasOrden">
+                        <p>Orden de fuerza (aprox.):</p>
+                        <ol>
+                            <li>!important (evitar)</li>
+                            <li>#id</li>
+                            <li>.clase, [atributo], pseudo-clase</li>
+                            <li>etiqueta, ::pseudo-elemento</li>
+                        </ol>
+                        <p class="ejemplo">Ejemplo:</p>
+                    </div>
+                    <div class="codigo">
+                        <pre><code>
+/* Gana este */ 
+#app .btn { 
+    padding: 12px; 
+}
+
+/* Pierde contra el anterior */ 
+.btn { 
+    padding: 8px; 
+}
+                        </code></pre>
+                    </div>
+                </article>
+                <article id="colores">
+                    <h2>Colores y variables (CSS custom properties)</h2>
+                    <div class="codigo">
+                        <pre><code>
+:root {
+    --bg:  #ffffff;
+    --text: #1a1a1a;
+    --primary: #3a8de0;
+    --muted:  #f2f2f2;
+}
+
+body { 
+    background: var(--bg); 
+    color: var(--text); 
+}
+
+.btn {
+    background: var(--primary);
+    color: white;
+}
+
+.panel {
+    background: var(--muted);
+}        
+                        </code></pre>
+                    </div>
+                </article>
+                <article id="tipografia">
+                    <h2>Tipografía y texto</h2>
+                    <div class="codigo">
+                        <pre><code>
+h1 {
+    font-size: 2rem; 
+    line-height: 1.2; 
+    margin: 0 0 12px; 
+}
+
+p {
+    margin: 0 0 12px; 
+}
+
+.small {
+    font-size: 0.875rem; 
+}
+
+.center {
+    text-align: center; 
+}
+
+.muted { 
+    color: #666; 
+}
+                        </code></pre>
+                    </div>
+                </article>
+                <article id="boxModel">
+                    <h2>Box Model (margin, padding, border)</h2>
+                    <div class="codigo">
+                        <pre><code>
+.card {
+    margin: 16px;           /* espacio por fuera */
+    padding: 16px;          /* espacio por dentro */ 
+    border: 1px solid #ddd; 
+    border-radius: 12px; 
+}
+
+/* Separación típica entre elementos */
+.stack > * + * { 
+    margin-top:  12px ; 
+}
+                        </code></pre>
+                    </div>                    
+                </article>
+                <article id="display">
+                    <h2>Display: block, inline, inline-block</h2>
+                    <div class="codigo">
+                        <pre><code>
+.block { 
+    display: block;  /* ocupa todo el ancho disponible  */ 
+}
+
+.inline { 
+    display: inline;  /* no respeta width/height */ 
+}
+
+.inlineBlock { 
+display: inline-block;  /* respeta width/height y se alinea en línea */ 
+}
+                        </code></pre>
+                    </div>                    
+                </article>
+                <article id="flexbox">
+                    <h2>Flexbox</h2>
+                    <div class="notasOrden">
+                        <p>Contenedor flex</p>
+                    </div>
+                    <div class="codigo">
+                        <pre><code>
+.row {
+    display:  flex; 
+    gap: 12px;             /* separación entre hijos */ 
+    align-items: center;   /* eje cruzado */
+    justify-content: space-between; /* eje principal */ 
+}
+                        </code></pre>
+                    </div>
+                    <div class="notasOrden">
+                        <p>Wrap (cuando no cabe)</p>
+                    </div>
+                    <div class="codigo">
+                        <pre><code>
+.wrap {
+    display: flex; 
+    flex-wrap:  wrap; 
+    gap: 12px; 
+}
+
+.wrap > .item { 
+    flex: 1 1 220px;  /* crece | encoge | base */ 
+}                            
+                        </code></pre>
+                    </div>
+                    <div class="notasOrden">
+                        <p>Centrar un bloque</p>
+                    </div>
+                    <div class="codigo">
+                        <pre><code>
+.centerBox { 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    min-height: 200px;
+}                             
+                        </code></pre>
+                    </div>
+                </article>
+                <article id="transformaciones">
+                    <h2>Transformaciones (Transform)</h2>
+                    <p class="notasTexto">Las <strong>Transformaciones CSS</strong> (transform) permiten modificar el sistema de coordenadas visual de un elemento, dándonos la capacidad de rotarlo, escalarlo, moverlo o inclinarlo en un espacio 2D o 3D. Se utilizan a menudo para crear efectos visuales sin afectar el flujo normal del documento (layout).</p>
+                    <div class="notas">
+                        <p class="notasTextoTitulo">Propiedades Clave:</p>
+                        <ul>
+                            <li><strong>transform</strong>: Aplica la transformación. Puede aceptar una o más funciones de transformación.
+                                <ul>
+                                    <li>translate(x, y): Mueve el elemento.</li>
+                                    <li>rotate(angulo): Rota el elemento alrededor de su origen.</li>
+                                    <li>scale(x, y): Escala el elemento (lo hace más grande  o más pequeño).</li>
+                                    <li>skew(anguloX, anguloY): Inclina el elemento.</li>
+                                </ul>
+                            </li>
+                            <li><strong>transform-origin:</strong> Define el punto alrededor del cual se realiza la transformación. Por defecto es el centro (center).</li>
+                        </ul>
+                        <p class="ejemplo">Ejemplo de uso:</p>
+                    </div>
+                    <div class="codigo">
+                        <pre><code>
+.caja-rotada { 
+    /* Rota el elemento 45 grados */ 
+    transform: rotate(45deg); 
+    /* Mueve el punto de rotación a la esquina superior izquierda*/ 
+    transform-origin: top left; 
+}
+.boton-zoom:hover  { 
+    /* Agranda el elemento al 120% en hover */ 
+    transform: scale(1.2); 
+    /* Para que la transformación sea suave, se suele añadir una transición */ 
+    transition: transform 0.3s ease-out; 
+}
+                        </code></pre>
+                    </div>                    
+                </article>
+                <article id="width">
+                    <h2>Width, max-width y centrado "container"</h2>
+                    <div class="codigo">
+                        <pre><code>
+.container {
+    max-width: 980px; 
+    margin: 0 auto;  
+    padding: 0 16px;  
+}
+                        </code></pre>
+                    </div>
+                </article>
+                <article id="position">
+                    <h2>Position (static, relative, absolute, fixed, sticky)</h2>
+                    <div class="codigo">
+                        <pre><code>
+/* relative: referencia para hijos absolute */ 
+.card { 
+    position: relative;
+}
+
+.badge { 
+    position: absolute; 
+    top: 12px ; 
+    right: 12px; 
+}
+
+/* fixed: se queda pegado a la pantalla */ 
+.fab { 
+    position: fixed; 
+    bottom: 16px ; 
+    right: 16px ; 
+}
+
+/* sticky: se pega al hacer scroll dentro de su flujo */ 
+.stickyNav { 
+    position: sticky; 
+    top: 0; 
+    background: white; 
+} 
+                        </code></pre>
+                    </div>
+                </article>
+                <article id="fondoBordes">
+                    <h2>Backgrounds y bordes</h2>
+                    <div class="codigo">
+                        <pre><code>
+.hero { 
+    background: #f5f5f5; 
+    border-bottom: 1px solid #eee; 
+}
+.panel {
+    background: white; 
+    border: 1px solid #e6e6e6; 
+    border-radius: 16px; 
+}
+                        </code></pre>
+                    </div>
+                </article>
+                <article id="botones">
+                    <h2>Botones (patrón reutilizable)</h2>
+                    <div class="codigo">
+                        <pre><code>
+.btn {
+    display: inline-flex; 
+    align-items: center; 
+    justify-content: center; 
+    gap: 8px; 
+    padding: 10px 14px; 
+    border-radius: 10px; 
+    border: 1px solid transparent; 
+    background: #3a8de0 ; 
+    color: white; 
+    font-weight: 600 ; 
+    cursor: pointer; 
+}
+
+.btn--ghost {
+    background: transparent; 
+    border-color: #ccc; 
+    color: #1a1a1a; 
+} 
+
+.btn:disabled { 
+    opacity: 0.6; 
+    cursor: not-allowed; 
+} 
+                        </code></pre>
+                    </div>
+                </article>
+                <article id="formularios">
+                    <h2>Formularios</h2>
+                    <div class="codigo">
+                        <pre><code>
+.form { 
+    max-width: 520px; 
+}
+
+.field { 
+    display: flex; 
+    flex-direction: column; 
+    gap: 6px; 
+    margin-bottom: 12px; 
+}
+
+.label { 
+    font-weight: 600; 
+} 
+
+.input, 
+.textarea, 
+.select  { 
+    padding: 10px 12px; 
+    border: 1px solid #d9d9d9; 
+    border-radius: 10px; 
+    font: inherit; 
+    background: white; 
+}
+
+.help { 
+    font-size: 0.875rem  ; 
+    color: #666; 
+}
+                        </code></pre>
+                    </div>
+                </article>
+                <article id="responsive">
+                    <h2>Responsive (media queries)</h2>
+                    <div class="codigo">
+                        <pre><code>
+/* Mobile first: estilos base para móvil */
+
+/* A partir de 768px (tablet) */
+@media  (min-width: 768px) { 
+    .row { 
+        justify-content: space-between; 
+    }
+
+    .sidebarLayout { 
+        display: flex; 
+        gap: 16px; 
+    }
+
+    .sidebarLayout__main { 
+        flex:  1 ; 
+    }
+
+    .sidebarLayout__aside { 
+        width: 280px; 
+    } 
+} 
+                        </code></pre>
+                    </div>
+                </article>
+            </section>
+        </div>
+    </main>
+    <footer id="pie-pagina"></footer>
+
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>

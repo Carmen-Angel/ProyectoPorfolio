@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía rápida JavaScript</title>
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <header id="cabecera"></header>
+    <main class="contenedor">
+        <h1 class="tituloCheatsheet">JavaScript</h1>
+        <p>Guía rápida de referencia</p>
+        <div class="layout-cheatsheet">
+            <nav class="nav-cheatsheet" aria-label="Índice de contenidos">
+                <h2>Índice</h2>
+                <ul class="indice-cheatsheet">
+                    <li><a href="#variables">Variables</a></li>
+                    <li><a href="#tipoDatos">Tipos de datos</a></li>
+                    <li><a href="#operadores">Operadores</a></li>
+                    <li><a href="#strings">Strings</a></li>
+                    <li><a href="#arrays">Arrays</a></li>
+                    <li><a href="#metodsArrays">Métodos de arrays</a></li>
+                    <li><a href="#buclesFor">Bucles for</a></li>
+                    <li><a href="#condicionales">Condicionales</a></li>
+                    <li><a href="#funciones">Funciones</a></li>
+                    <li><a href="#console">Console</a></li>
+                    <li><a href="#buenasPracticas">Buenas prácticas</a></li>
+                </ul>     
+            </nav>
+            <section class="contenido-cheatsheet">
+                <article id="variables">
+                    <h2>Variables: <strong>var</strong> vs <strong>let</strong> vs <strong>const</strong> </h2>
+                    <div class="codigo">
+                        <pre><code>
+const nombre = "Data";      // no reasignable 
+let edad = 42;              // reasignable 
+// var antiguo = "evitar";  // scope raro, evitar
+                        </code></pre>
+                    </div>
+                    <div class="notas">
+                        <p class="ejemplo">Reglas práctica</p>
+                        <ul>
+                            <li>Usa <strong>const</strong> por defecto</li>
+                            <li>Usa <strong>let</strong> solo si vas a reasignar</li>
+                            <li>Evitar <strong>var</strong></li>
+                        </ul>
+                        <p class="ejemplo">Scope (alcance)</p>
+                        <ul>
+                            <li>let y const - bloque { }</li>
+                            <li><strong>var</strong> - función (comportamiento menos intuitivo)</li>
+                        </ul>
+                    </div>
+                </article>
+                <article id="tipoDatos">
+                    <h2>Tipos de datos (los básicos)</h2>
+                    <div class="codigo">
+                        <pre><code>
+const texto = "Hola";                   // String 
+const numero = 42;                      // Number 
+const ok = true;                        // Boolean 
+const lista = [ 1, 2, 3 ];              // Array (objeto) 
+const persona = {nombre: "Carlos"};     // Object 
+let x;                                  // Undefined  (declarada, sin valor) 
+const y = null;                         // Null (ausencia intencional)
+                        </code></pre>
+                    </div>
+                    <div class="notas" >
+                        <p class="ejemplo">Notas rápidas</p>
+                        <ul>
+                            <li><strong>typeof null</strong> es "object" (curiosidad histórica)</li>
+                            <li><strong>Array</strong> es un tipo de <strong>Object</strong> (pero especial)</li>
+                        </ul>
+                    </div>
+                </article>
+                <article id="operadores">
+                    <h2>Operadores más usados</h2>
+                    <p class="ejemplo">Aritméticos</p>
+                    <div class="codigo">
+                        <pre><code>
+2 + 2;      // 4 
+10 % 3;     // 1
+                        </code></pre>
+                    </div>
+                    <p class="ejemplo">Asignación</p>
+                    <div class="codigo">
+                        <pre><code>
+let x = 5; 
+x += 1;     // 6 
+x -= 2;     // 4
+                        </code></pre>
+                    </div>
+                    <p class="ejemplo">Comparaión</p>
+                    <div class="codigo">
+                        <pre><code>
+5 == "5";       // true (compara el valor) 
+5 === "5";      // false (compara el valor y el tipo) 
+5 !== "5";      // true
+                        </code></pre>
+                    </div>
+                    <p class="ejemplo">Lógicos</p>
+                    <div class="codigo">
+                        <pre><code>
+true && false;      // false 
+true || false;      // true 
+!true;              // false
+                        </code></pre>
+                    </div>
+                    <p class="ejemplo">Concatenación</p>
+                    <div class="codigo">
+                        <pre><code>
+"Hola" + " " + "web";   // "Hola web"
+                        </code></pre>
+                    </div>
+                </article>
+                <article id="strings">
+                    <h2>Strings</h2>
+                    <div class="codigo">
+                        <pre><code>
+const nombre = "Data"; 
+const saludo1 = "Hola " + nombre; 
+const saludo2 = `Hola ${nombre}`;  // template literal
+                        </code></pre>
+                    </div>
+                    <p class="ejemplo">Métodos comunes:</p>
+                    <div class="codigo">
+                        <pre><code>
+"hola".toUpperCase();       // "HOLA" 
+" hi ".trim();              // "hi" 
+"hola".includes( "ho" );    // true 
+"hola".slice(0, 2);         // "ho"
+                        </code></pre>
+                    </div>
+                </article>
+                <article id="arrays">
+                    <h2>Arrays (declarar, acceder, length)</h2>
+                    <div class="codigo">
+                        <pre><code>
+const colores = [ "rojo", "verde", "azul" ]; 
+console.log(colores[0]);            // "rojo" 
+console.log(colores.length);        // 3 
+                        </code></pre>
+                    </div>
+                </article>
+                <article id="metodsArrays">
+                    <h2>Métodos básicos de Arrays</h2>
+                    <div class="codigo">
+                        <pre><code>
+const colores = [ "rojo", "verde" ];
+
+colores.push( "azul" );         // añade al final 
+colores.pop();                  // quita último 
+
+colores.unshift("negro");       // añade al principio 
+colores.shift();                // quita primero
+                        </code></pre>
+                    </div>
+                    <p class="ejemplo">Extra útil</p>
+                    <div class="codigo">
+                        <pre><code>
+const copia = colores.slice();          // copia superficial 
+const parte = colores.slice(0, 2);      // subarray 
+                        </code></pre>
+                    </div>                  
+                </article>
+                <article id="buclesFor">
+                    <h2>Bucles for (estructura y ejemplo)</h2>
+                    <div class="codigo">
+                        <pre><code>
+for ( let i = 0; i &lt; 3; i++) { 
+    console.log("Iteración: " + i); 
+} 
+// 0, 1, 2
+                        </code></pre>
+                    </div>
+                    <p class="ejemplo">Partes</p>
+                    <div class="notas">
+                        <ul>
+                            <li>inicialización - let i = 0</li>
+                            <li>condición - i &lt; 3</li>
+                            <li>actualización - i++</li>
+                        </ul>    
+                    </div>             
+                </article>
+                <article id="condicionales">
+                    <h2>Condicionales (if / else)</h2>
+                    <div class="codigo">
+                        <pre><code>
+const edad = 18;
+
+if (edad >= 18) { 
+    console.log( "Mayor de edad" ); 
+} else { 
+    console.log( "Menor de edad" ); 
+} 
+                        </code></pre>
+                    </div>
+                </article>
+                <article id="funciones">
+                    <h2>Funciones (declaración clásica)</h2>
+                    <div class="codigo">
+                        <pre><code>
+function sumar(a, b) { 
+    return a + b; 
+}
+
+const resultado = sumar(5, 3);      // 8 
+                        </code></pre>
+                    </div>
+                    <p class="ejemplo">Piezas</p>
+                    <div class="notas">
+                        <ul>
+                            <li>function - declara</li>
+                            <li>nombre - cómo lo llamas</li>
+                            <li>parámetros - lo que recibe</li>
+                            <li>return - lo que devuelve</li>
+                        </ul>    
+                    </div>                
+                </article>
+                <article id="console">
+                    <h2>Console (debug básico)</h2>
+                    <div class="codigo">
+                        <pre><code>
+console.log("texto"); 
+console.warn("warning"); 
+console.error("error"); 
+console.table([{ a: 1 }, { a: 2 }]);
+                        </code></pre>
+                    </div>
+                </article>
+                <article id="buenasPracticas">
+                    <h2>Buenas prácticas</h2>
+                    <div class="notas">
+                        <ul>
+                            <li>const por defecto, let si reasigna , evitar var</li>
+                            <li>Nombres claros en camelCase: isLoading getUser</li>
+                            <li>Funciones cortas y con una sola responsabilidad</li>
+                            <li>Coment el por qué no el qué</li>
+                            <li>Usa === y !== (comparación estricta. Valor y tipo)</li>
+                        </ul>    
+                    </div>   
+                </article>
+            </section>
+        </div>
+    </main>
+    <footer id="pie-pagina"></footer>
+
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>
